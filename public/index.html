@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toss-Up · Science Bowl trainer</title>
+    <meta
+      name="description"
+      content="Practice real National Science Bowl sample questions. Type your answer, get a verdict in about three seconds, and talk through every miss in a short chat."
+    />
+    <meta name="theme-color" content="#f5efe2" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="wrap topbar-inner">
+          <a class="brand" href="/">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(30 20 20)" />
+              <ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-30 20 20)" />
+              <circle cx="20" cy="20" r="3.4" class="nucleus" />
+              <circle cx="32" cy="11" r="2.2" class="electron" />
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">Toss-Up</span>
+              <span class="brand-tag">Science Bowl trainer</span>
+            </span>
+          </a>
+
+          <div class="topbar-right">
+            <div class="hud" id="hud" hidden>
+              <span class="hud-item">
+                <span class="hud-label">Streak</span>
+                <strong id="hud-streak">0</strong>
+              </span>
+              <span class="hud-item">
+                <span class="hud-label">Score</span>
+                <strong id="hud-score">0</strong>
+              </span>
+            </div>
+            <a class="topbar-buzzer" href="/buzzer" title="Open the Science Bowl buzzer">
+              <span class="topbar-buzzer-dot" aria-hidden="true"></span>
+              Buzzer
+            </a>
+            <button class="icon-btn" id="open-settings" type="button" aria-label="Open settings">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="3.2" />
+                <path
+                  d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.96 4.6H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="wrap">
+        <!-- ------------------------------------------------------------ HOME -->
+        <section class="screen" id="screen-home">
+          <div class="hero">
+            <p class="eyebrow">National Science Bowl style · Middle and high school</p>
+            <h1>Type the answer.<br /><em>Learn the science.</em></h1>
+            <p class="lead">
+              Toss-up questions from the DOE sample sets, plus Toss-Up bonus practice items.
+              A free AI model reads your wording and answers in about three seconds. A miss
+              opens a short chat, built for a brain that runs on interest.
+            </p>
+          </div>
+
+          <div class="start-card">
+            <div class="field">
+              <span class="field-label" id="division-label">Division</span>
+              <div class="segmented" role="radiogroup" aria-labelledby="division-label">
+                <button type="button" class="seg is-active" data-level="middle" role="radio" aria-checked="true">
+                  Middle school <small>Grades 6–8</small>
+                </button>
+                <button type="button" class="seg" data-level="high" role="radio" aria-checked="false">
+                  High school <small>Grades 9–12</small>
+                </button>
+                <button type="button" class="seg" data-level="both" role="radio" aria-checked="false">
+                  Both <small>Mixed</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">
+                Subjects <span class="field-hint">all on = full round</span>
+              </span>
+              <div class="chips" id="subject-chips" role="group" aria-label="Subjects"></div>
+            </div>
+
+            <div class="field">
+              <span class="field-label" id="kind-label">
+                Question type <span class="field-hint">mixed = both</span>
+              </span>
+              <div class="segmented segmented-sm" id="kind-group" role="radiogroup" aria-labelledby="kind-label">
+                <button type="button" class="seg is-active" data-kind="mixed" role="radio" aria-checked="true">Mixed</button>
+                <button type="button" class="seg" data-kind="tossup" role="radio" aria-checked="false">Toss-up</button>
+                <button type="button" class="seg" data-kind="bonus" role="radio" aria-checked="false">Bonus</button>
+              </div>
+            </div>
+
+            <div class="field field-split">
+              <div>
+                <span class="field-label" id="length-label">Round length</span>
+                <div class="segmented segmented-sm" id="length-group" role="radiogroup" aria-labelledby="length-label">
+                  <button type="button" class="seg" data-length="5" role="radio" aria-checked="false">5</button>
+                  <button type="button" class="seg is-active" data-length="10" role="radio" aria-checked="true">10</button>
+                  <button type="button" class="seg" data-length="15" role="radio" aria-checked="false">15</button>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-start" id="start-round" type="button">
+                Start round <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <p class="status-line" id="ai-status">Checking the AI connection…</p>
+          </div>
+
+          <a class="buzzer-cta" href="/buzzer">
+            <div>
+              <p class="eyebrow">New · Toss-Up Buzzer</p>
+              <h2>Play a live Science Bowl match with your team.</h2>
+              <p>
+                2 to 4 teams join from their own devices, each with 1 to 4 members or one
+                individual. NSB scoring: +4 toss-up, −4 wrong answer, +10 bonus, 5-second
+                steals. You are the reader, or you join a team.
+              </p>
+            </div>
+            <span class="btn btn-primary">Open the buzzer <span aria-hidden="true">→</span></span>
+          </a>
+
+          <div class="how">
+            <h2 class="how-title">How a round works</h2>
+            <ol class="how-list">
+              <li>
+                <span class="how-num">01</span>
+                <h3>Pick a division</h3>
+                <p>Middle school, high school, or both. Filter to the subjects you want to drill.</p>
+              </li>
+              <li>
+                <span class="how-num">02</span>
+                <h3>Type one answer</h3>
+                <p>No multiple-choice clicking. Write the answer the way you would say it out loud.</p>
+              </li>
+              <li>
+                <span class="how-num">03</span>
+                <h3>Get the verdict fast</h3>
+                <p>One check takes about three seconds. Equivalent wording and units count. A wrong idea does not.</p>
+              </li>
+              <li>
+                <span class="how-num">04</span>
+                <h3>Talk it through</h3>
+                <p>Only a miss opens the chat. The walkthrough starts there, and you can ask anything.</p>
+              </li>
+              <li>
+                <span class="how-num">05</span>
+                <h3>Buzz with a team</h3>
+                <p>Open the buzzer page to host or join a live 2 to 4 team match. The reader reads and marks answers.</p>
+              </li>
+            </ol>
+          </div>
+
+          <p class="lifetime" id="lifetime"></p>
+
+          <section class="history" id="history" hidden>
+            <h2 class="how-title" id="history-title">Saved runs</h2>
+            <ul class="run-list" id="run-list"></ul>
+          </section>
+        </section>
+
+        <!-- ------------------------------------------------------------ QUIZ -->
+        <section class="screen" id="screen-quiz" hidden>
+          <div class="quiz-head">
+            <div class="quiz-progress">
+              <span class="mono" id="q-counter">Question 1 of 10</span>
+              <div class="dots" id="dots" aria-hidden="true"></div>
+            </div>
+            <button class="link-btn" id="quit-round" type="button">End round</button>
+          </div>
+
+          <article class="qcard">
+            <div class="qmeta">
+              <span class="subj" id="q-subject">Math</span>
+              <span class="tag" id="q-level">Middle school</span>
+              <span class="tag tag-bonus" id="q-kind" hidden>Bonus</span>
+              <span class="tag" id="q-format">Short answer</span>
+            </div>
+            <h2 class="qprompt" id="q-prompt"></h2>
+            <ol class="choices" id="q-choices" hidden></ol>
+            <p class="choice-note" id="choice-note" hidden>
+              Type the letter (W, X, Y, Z) or the full choice.
+            </p>
+
+            <form class="answer-form" id="answer-form" autocomplete="off">
+              <label class="sr-only" for="answer-input">Your answer</label>
+              <input
+                id="answer-input"
+                name="answer"
+                type="text"
+                class="answer-input"
+                placeholder="Type your answer"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                maxlength="400"
+              />
+              <button class="btn btn-primary" id="check-btn" type="submit">Check</button>
+            </form>
+
+            <div class="qactions">
+              <button class="link-btn" id="hint-btn" type="button">Need a hint?</button>
+              <button class="link-btn" id="reveal-btn" type="button">Show the answer</button>
+            </div>
+            <p class="hint" id="hint-box" role="status" hidden></p>
+          </article>
+
+          <div class="result" id="result" aria-live="polite" hidden></div>
+
+          <section class="chat" id="chat" hidden>
+            <div class="chat-head">
+              <h3>Talk it through</h3>
+              <p>Only opens for a miss. The walkthrough starts here. Ask in your own words.</p>
+            </div>
+            <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+            <div class="chat-starters" id="chat-starters"></div>
+            <form class="chat-form" id="chat-form">
+              <label class="sr-only" for="chat-input">Your question about this item</label>
+              <input
+                id="chat-input"
+                class="chat-input"
+                type="text"
+                placeholder="Why does that work?"
+                maxlength="400"
+                autocomplete="off"
+              />
+              <button class="btn btn-small" type="submit" id="chat-send">Ask</button>
+            </form>
+            <p class="chat-off" id="chat-off" hidden>
+              The built-in walkthrough is above. Set up AI in Settings to ask your own questions.
+            </p>
+          </section>
+        </section>
+
+        <!-- --------------------------------------------------------- SUMMARY -->
+        <section class="screen" id="screen-summary" hidden>
+          <div class="summary-card">
+            <p class="eyebrow">Round complete</p>
+            <div class="score-big">
+              <span id="sum-score">0</span><span class="score-of" id="sum-total">/ 10</span>
+            </div>
+            <p class="summary-line" id="sum-line"></p>
+            <div class="sum-grid" id="sum-subjects"></div>
+            <p class="lifetime" id="sum-record"></p>
+          </div>
+
+          <div class="missed" id="missed-wrap" hidden>
+            <h2 class="missed-title">Review these before the next round</h2>
+            <ul class="missed-list" id="missed-list"></ul>
+          </div>
+
+          <div class="drill" id="drill-wrap" hidden>
+            <h2 class="missed-title">Drill your learning subjects</h2>
+            <p class="drill-note" id="drill-note"></p>
+            <div class="drill-actions" id="drill-actions"></div>
+          </div>
+
+          <div class="summary-actions">
+            <button class="btn btn-primary" id="again-btn" type="button">New round</button>
+            <button class="btn btn-ghost" id="home-btn" type="button">Change setup</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer wrap">
+        <p>
+          Questions come from the U.S. Department of Energy
+          <a href="https://science.osti.gov/wdts/nsb/regional-competitions/resources" target="_blank" rel="noreferrer">National Science Bowl sample sets</a>, plus Toss-Up bonus practice items.
+          Grading uses Free.ai with no key, a free Puter account, or an OpenRouter model if
+          you add one. A key you paste stays in this browser.
+        </p>
+      </footer>
+    </div>
+
+    <!-- ---------------------------------------------------------- SETTINGS -->
+    <div class="modal" id="settings-modal" hidden>
+      <div class="modal-backdrop" data-close-settings></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <header class="modal-head">
+          <h2 id="settings-title">Settings</h2>
+          <button class="icon-btn" id="close-settings" type="button" aria-label="Close settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </header>
+        <div class="modal-body">
+          <div class="field">
+            <span class="field-label">Free.ai · free, no sign-in</span>
+            <p class="field-note">
+              Checks run in this browser. No key is needed for a small free pool: about 8
+              checks a day. Add a free key for about 40 checks a day.
+            </p>
+            <div class="puter-row">
+              <span class="key-state" id="freeai-state">On. No key needed.</span>
+              <button class="link-btn" id="retry-freeai" type="button" hidden>Recheck</button>
+            </div>
+            <p class="modal-links">
+              <a href="https://free.ai/signup/?next=/account/?tab=api" target="_blank" rel="noreferrer">Make a free key ↗</a>
+              <a href="https://free.ai/models/" target="_blank" rel="noreferrer">See the models ↗</a>
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="freeai-key-input">
+              Free.ai key <span class="field-hint">optional</span>
+            </label>
+            <input
+              class="text-input"
+              id="freeai-key-input"
+              type="password"
+              placeholder="sk-free-…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <label class="field-label" for="freeai-model-input">
+              Free.ai model <span class="field-hint">optional</span>
+            </label>
+            <input
+              class="text-input mono"
+              id="freeai-model-input"
+              type="text"
+              placeholder="auto-fast"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <p class="field-note">
+              The key stays in this browser and goes straight to Free.ai. The default model
+              is the fastest. Other ids: auto, auto-chat, auto-reasoning, auto-coding.
+            </p>
+          </div>
+
+          <p class="modal-or"><span>or use a Puter account</span></p>
+
+          <div class="field">
+            <span class="field-label">Puter · free, no key</span>
+            <p class="field-note">
+              Connect a free Puter account once for a larger free pool. Checks then run in
+              this browser on that account. This app sets no daily limit, but Puter's own
+              account limits and credits apply.
+            </p>
+            <div class="puter-row">
+              <button class="btn btn-small" id="connect-puter" type="button">Connect Puter</button>
+              <button class="link-btn" id="disconnect-puter" type="button" hidden>Disconnect</button>
+              <span class="key-state" id="puter-state">Not connected.</span>
+            </div>
+            <p class="modal-links">
+              <a href="https://puter.com" target="_blank" rel="noreferrer">What is Puter? ↗</a>
+            </p>
+          </div>
+
+          <p class="modal-or"><span>or use an OpenRouter key</span></p>
+
+          <div class="field">
+            <label class="field-label" for="key-input">OpenRouter API key</label>
+            <input
+              class="text-input"
+              id="key-input"
+              type="password"
+              placeholder="sk-or-v1-…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <p class="field-note">
+              Free models cost $0. Get a key in about 2 minutes. It is saved in this
+              browser only and sent to OpenRouter through the local server.
+            </p>
+            <p class="field-note">
+              OpenRouter caps free models at 50 checks a day. Add $10 of credits once to
+              raise the cap to 1,000 checks a day. When the cap is hit, the check stops
+              and says why.
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="model-input" id="model-label">OpenRouter model</label>
+            <input class="text-input mono" id="model-input" type="text" spellcheck="false" />
+            <p class="field-note" id="model-note">
+              Any OpenRouter model id. The default is a free model. If it is busy, the app
+              falls back to the free router.
+            </p>
+          </div>
+
+          <p class="modal-links">
+            <a href="https://openrouter.ai/keys" target="_blank" rel="noreferrer">Create a free key ↗</a>
+            <a href="https://openrouter.ai/models?max_price=0" target="_blank" rel="noreferrer">Browse free models ↗</a>
+          </p>
+          <p class="key-state" id="key-state"></p>
+        </div>
+        <footer class="modal-foot">
+          <button class="btn btn-ghost" id="clear-key" type="button">Clear OpenRouter key</button>
+          <button class="btn btn-primary" id="save-settings" type="button">Save</button>
+        </footer>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

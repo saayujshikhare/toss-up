@@ -1,0 +1,10 @@
+{
+  // Local test of the cloud Worker: bun run build, then wrangler dev.
+  "name": "toss-up",
+  "main": "dist/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  }
+}

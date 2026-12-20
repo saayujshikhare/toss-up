@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toss-Up Buzzer · Science Bowl match</title>
+    <meta
+      name="description"
+      content="Live Science Bowl buzzer for 2 to 4 teams. Join from your own device with 1 to 4 members, or as an individual. +4 toss-up, -4 wrong answer, +10 bonus, 5-second steals."
+    />
+    <meta name="theme-color" content="#f5efe2" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/buzzer.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="wrap topbar-inner">
+          <a class="brand" href="/">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(30 20 20)" />
+              <ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-30 20 20)" />
+              <circle cx="20" cy="20" r="3.4" class="nucleus" />
+              <circle cx="32" cy="11" r="2.2" class="electron" />
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">Toss-Up</span>
+              <span class="brand-tag">Science Bowl buzzer</span>
+            </span>
+          </a>
+          <div class="topbar-right">
+            <button
+              class="icon-btn bz-sound-btn"
+              id="bz-sound"
+              type="button"
+              aria-label="Turn buzzer sounds off"
+              aria-pressed="true"
+              title="Buzzer sounds on"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9.5v5h3.6l4.9 3.8V5.7L7.6 9.5H4Z" />
+                <path d="M15.8 9a4.4 4.4 0 0 1 0 6" />
+                <path d="M18.4 6.6a8 8 0 0 1 0 10.8" />
+                <path class="bz-mute-slash" d="M4 4l16 16" />
+              </svg>
+            </button>
+            <a class="btn btn-ghost bz-toplink" href="/">Solo practice</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="wrap">
+        <!-- ------------------------------------------------------------ LANDING -->
+        <section id="bz-landing">
+          <div class="bz-hero">
+            <p class="eyebrow">Toss-Up Buzzer · National Science Bowl rules</p>
+            <h1>Buzz in.<br /><em>Bring your team.</em></h1>
+            <p class="lead">
+              A live lockout buzzer for 2 to 4 teams. Each team joins from its own device
+              with 1 to 4 members, or as one individual. Toss-ups are +4 and −4. A correct
+              toss-up earns a 10-point bonus for the same team. The reader's screen holds
+              the answer key.
+            </p>
+          </div>
+
+          <div class="bz-cloud-note" id="bz-cloud-note" role="status" hidden>
+            <strong>Live buzzer rooms need the Toss-Up server.</strong>
+            This hosted copy keeps solo practice, AI checks and saved runs. To host a
+            match, run <code>bun run start</code> on your computer and open
+            <code>http://127.0.0.1:4780/buzzer</code>.
+          </div>
+
+          <div class="bz-landing-grid">
+            <form class="bz-card" id="create-form" autocomplete="off">
+              <h2 class="bz-card-title">Host a match</h2>
+              <p class="field-note">
+                You are the reader and moderator. Keep this screen to yourself: it shows
+                the answer key and the scores.
+              </p>
+              <div class="field">
+                <span class="field-label" id="bz-division-label">Division</span>
+                <div
+                  class="segmented segmented-sm bz-seg"
+                  role="radiogroup"
+                  aria-labelledby="bz-division-label"
+                >
+                  <button type="button" class="seg is-active" data-bz-level="middle" role="radio" aria-checked="true">
+                    Middle
+                  </button>
+                  <button type="button" class="seg" data-bz-level="high" role="radio" aria-checked="false">
+                    High
+                  </button>
+                  <button type="button" class="seg" data-bz-level="both" role="radio" aria-checked="false">
+                    Both
+                  </button>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field-label" id="bz-count-label">Toss-ups</span>
+                <div
+                  class="segmented segmented-sm bz-seg"
+                  role="radiogroup"
+                  aria-labelledby="bz-count-label"
+                >
+                  <button type="button" class="seg" data-bz-count="5" role="radio" aria-checked="false">5</button>
+                  <button type="button" class="seg is-active" data-bz-count="10" role="radio" aria-checked="true">10</button>
+                  <button type="button" class="seg" data-bz-count="15" role="radio" aria-checked="false">15</button>
+                </div>
+              </div>
+              <label class="bz-check">
+                <input type="checkbox" id="bz-bonuses" checked />
+                <span>
+                  <strong>Toss-up + bonus</strong>
+                  <small>
+                    Each correct toss-up earns a 10-point bonus for the same team. 20 seconds,
+                    same subject when the bank has one, no penalty for a miss.
+                  </small>
+                </span>
+              </label>
+              <button class="btn btn-primary btn-start" type="submit" id="bz-create-btn">
+                Create room <span aria-hidden="true">→</span>
+              </button>
+            </form>
+
+            <form class="bz-card" id="join-form" autocomplete="off">
+              <h2 class="bz-card-title">Join a team</h2>
+              <p class="field-note">
+                Up to 4 teams per room. Add 1 member to play as an individual, or up to 4
+                members for a full Science Bowl team.
+              </p>
+              <div class="field">
+                <label class="field-label" for="bz-code-input">Room code</label>
+                <input
+                  class="text-input mono bz-code-input"
+                  id="bz-code-input"
+                  type="text"
+                  maxlength="4"
+                  placeholder="ABCD"
+                  autocapitalize="characters"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+              <div class="field">
+                <label class="field-label" for="bz-team-input">Team name</label>
+                <input
+                  class="text-input"
+                  id="bz-team-input"
+                  type="text"
+                  maxlength="24"
+                  placeholder="Atom Smashers"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+              <div class="field">
+                <span class="field-label">
+                  Team members <span class="field-hint">1 = individual · max 4</span>
+                </span>
+                <div class="bz-members" id="bz-members">
+                  <div class="bz-member-row">
+                    <input
+                      class="text-input"
+                      name="member"
+                      type="text"
+                      maxlength="18"
+                      placeholder="Member name"
+                      aria-label="Member 1 name"
+                      spellcheck="false"
+                    />
+                  </div>
+                </div>
+                <button class="link-btn bz-add-member" id="bz-add-member" type="button">
+                  + Add member
+                </button>
+              </div>
+              <button class="btn btn-primary btn-start" type="submit" id="bz-join-btn">
+                Join room
+              </button>
+            </form>
+          </div>
+          <p class="bz-form-error" id="landing-error" role="alert" hidden></p>
+
+          <div class="how bz-how">
+            <h2 class="how-title">Science Bowl rules, built in</h2>
+            <ol class="how-list">
+              <li>
+                <span class="how-num">+4 / −4</span>
+                <h3>Toss-up</h3>
+                <p>
+                  Any member can buzz while the question is shown. A correct answer is +4.
+                  A wrong answer is −4 and locks the team out of that toss-up.
+                </p>
+              </li>
+              <li>
+                <span class="how-num">5 s</span>
+                <h3>Answer clock</h3>
+                <p>
+                  The player who buzzed answers aloud. The reader marks the answer right or
+                  wrong on the reader screen.
+                </p>
+              </li>
+              <li>
+                <span class="how-num">Steal</span>
+                <h3>Second chance</h3>
+                <p>
+                  After a wrong answer, every other team gets 5 seconds to buzz and 5
+                  seconds to answer. A wrong steal costs 0.
+                </p>
+              </li>
+              <li>
+                <span class="how-num">+10</span>
+                <h3>Bonus</h3>
+                <p>
+                  Only the toss-up winner answers the bonus. 20 seconds, no penalty for a
+                  miss, and the same subject as the toss-up. The reader gets a 5-second
+                  warning, like a real match.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- --------------------------------------------------------------- ROOM -->
+        <section id="bz-room" hidden>
+          <div class="sr-only" id="bz-live" aria-live="assertive" aria-atomic="true"></div>
+          <div id="bz-view"></div>
+        </section>
+      </main>
+
+      <footer class="footer wrap">
+        <p id="bz-footer-note">
+          Questions come from the U.S. Department of Energy National Science Bowl sample
+          sets, plus Toss-Up bonus practice items. Teams join on this server: open
+          <strong>/buzzer</strong> in another tab or window, or on another device on the same
+          network when the server runs with <strong>HOST=0.0.0.0</strong>.
+        </p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script type="module" src="/buzzer.js"></script>
+  </body>
+</html>

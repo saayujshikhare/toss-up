@@ -1,0 +1,17 @@
+{
+  "name": "toss-up",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "National Science Bowl practice with AI-checked typed answers and short walkthroughs.",
+  "scripts": {
+    "dev": "bun --watch server.ts",
+    "start": "bun server.ts",
+    "build": "bun build worker.ts --target browser --format esm --outfile dist/worker.js",
+    "check": "bun x tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.7.0"
+  }
+}
