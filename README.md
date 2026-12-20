@@ -120,25 +120,12 @@ Render's free Web Service runs this Bun server as it is, so solo practice, AI ch
 live buzzer rooms all work. Render sets `PORT`; the server then listens on `0.0.0.0` at
 that port. Locally the server still listens on `127.0.0.1:4780`.
 
-1. Create a new empty repo on GitHub (private or public). Do not add a README, a
-   `.gitignore` or a licence to it.
-2. In this folder, push the code to that repo. Change `YOUR-NAME/YOUR-REPO` to your repo:
-
-   ```bash
-   git init
-   git add .
-   git commit -m "Toss-Up Science Bowl practice app"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-NAME/YOUR-REPO.git
-   git push -u origin main
-   ```
-
-   `.env` is ignored, so your key is not uploaded. `node_modules/`, `dist/`, `.freebuff/`
-   and `.wrangler/` are ignored too.
-3. Sign in at <https://dashboard.render.com> with your GitHub account. Give Render access
+1. The code is in the GitHub repo <https://github.com/saayujshikhare/toss-up>. `.env` and
+   other local files are ignored by Git, so no key is uploaded.
+2. Sign in at <https://dashboard.render.com> with your GitHub account. Give Render access
    to the repo if it asks.
-4. Click **+ New**, then **Web Service**. Pick the repo and click **Connect**.
-5. Set these fields:
+3. Click **+ New**, then **Web Service**. Pick the `toss-up` repo and click **Connect**.
+4. Set these fields:
 
    | Field | Value |
    | --- | --- |
@@ -149,11 +136,11 @@ that port. Locally the server still listens on `127.0.0.1:4780`.
    | Instance Type | `Free` |
 
    Leave `HOST` and `TOSS_UP_PORT` unset.
-6. Optional: add `OPENROUTER_API_KEY` under **Environment Variables** to use a server key
+5. Optional: add `OPENROUTER_API_KEY` under **Environment Variables** to use a server key
    for AI checks. `/api/grade` and `/api/talk` have no sign-in and no rate limit, so
    anyone with the URL can use that key. Add one only for a private or class-only site.
    The app works without it: the browser checks answers with Free.ai or Puter.
-7. Click **Deploy web service**. The log shows the server URL, then `Your service is
+6. Click **Deploy web service**. The log shows the server URL, then `Your service is
    live`. Open the `https://<name>.onrender.com` URL.
 
 Each later push to `main` deploys again. The free service sleeps after 15 minutes with
